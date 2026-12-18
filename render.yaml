@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ffi-all-items
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ITEMS_URL
+        value: https://storage.mobileverso.com.br/freefire/items/browse/pt-BR.json?h=49931
+      - key: ICON_BASE
+        value: https://storage.mobileverso.com.br/
+      - key: REFRESH_MINUTES
+        value: "30"

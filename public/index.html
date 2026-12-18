@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FFI ALL ITEMS - Item Database</title>
+  <meta name="description" content="FFI ALL ITEMS: Free Fire item IDs, names, types and icons. Click an item to copy its ID.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div id="splash" class="splash">
+  <div class="splash-box">
+    <div class="splash-logo">FFI</div>
+    <h1>WELCOME FFI ITEMS STORE</h1>
+    <p>Click any item to copy its ID.</p>
+    <button id="enter" class="btn-primary">ENTER STORE</button>
+    <small>by FRU X YT</small>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>FFI ALL ITEMS</h1>
+    <span>ITEM DATABASE</span>
+  </div>
+  <div class="search">
+    <input id="search" type="search" placeholder="SEARCH NAME OR ID" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <div id="count" class="count">-- items</div>
+</header>
+
+<nav class="tabs" id="rarityTabs">
+  <button data-rarity="all" class="tab active">ALL</button>
+  <button data-rarity="orange" class="tab">TOP RARITY</button>
+  <button data-rarity="green" class="tab">GREEN</button>
+  <button data-rarity="blue" class="tab">BLUE</button>
+  <button data-rarity="purple" class="tab">PURPLE</button>
+  <button data-rarity="purple-plus" class="tab">PURPLE PLUS</button>
+</nav>
+<nav class="tabs sub" id="typeTabs"></nav>
+
+<main>
+  <div id="status" class="status">Loading items...</div>
+  <section id="grid" class="grid"></section>
+</main>
+
+<button id="copyListBtn" class="copy-list">COPY VISIBLE LIST</button>
+
+<div class="support" id="support">
+  <div class="support-menu hidden" id="supportMenu">
+    <a href="https://t.me/fruxyt" target="_blank" rel="noopener">Channel &middot; @fruxyt</a>
+    <a href="https://t.me/fruxxff570" target="_blank" rel="noopener">Owner &middot; @fruxxff570</a>
+  </div>
+  <button class="support-btn" id="supportBtn" aria-label="Support">&#10022;</button>
+</div>
+
+<footer>FFI ALL ITEMS &middot; API docs at <a href="/docs/fruxyt">/docs/fruxyt</a></footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

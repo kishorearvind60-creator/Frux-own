@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FFI ALL ITEMS - API Docs</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    main { max-width: 860px; margin: 0 auto; padding-bottom: 40px; }
+    h2 { margin-top: 28px; color: var(--orange-2); letter-spacing: 1px; font-size: 16px; }
+    .ep { background: var(--panel); border-radius: 10px; padding: 14px 16px; margin: 12px 0; border-left: 3px solid var(--orange); }
+    .ep code { color: var(--blue); word-break: break-all; }
+    .ep p { color: var(--muted); margin: 6px 0 0; font-size: 14px; }
+    pre { background: #070a0e; padding: 12px; border-radius: 8px; overflow: auto; font-size: 12px; color: #a9d6ff; }
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><h1>FFI ALL ITEMS</h1><span>API DOCS</span></div></header>
+<main>
+  <p>Base URL: <code id="base"></code></p>
+
+  <h2>Endpoints</h2>
+  <div class="ep"><code>GET /api/items</code><p>List of items (id, name, type). Optional: <code>q</code> (name or ID), <code>rarity</code> (all, orange, green, blue, purple, purple-plus), <code>type</code>.</p></div>
+  <div class="ep"><code>GET /api/item/:id</code><p>One item by ID with name, type, rarity, icon URL and full info JSON.</p></div>
+  <div class="ep"><code>GET /api/item/:id/icon</code><p>Redirects to the item's icon image.</p></div>
+  <div class="ep"><code>GET /FruxItemid?id=:id</code><p>Same as /api/item/:id, query style.</p></div>
+  <div class="ep"><code>GET /FruxItemid/icon?id=:id</code><p>Icon redirect, query style.</p></div>
+  <div class="ep"><code>GET /FruxItemname?name=:name</code><p>One item by exact name (case-insensitive). URL-encode spaces.</p></div>
+  <div class="ep"><code>GET /api/meta</code><p>Item count, type list, last update time and last refresh error.</p></div>
+  <div class="ep"><code>GET /healthz</code><p>Health check used by Render.</p></div>
+
+  <h2>Example</h2>
+  <pre id="example"></pre>
+</main>
+<script>
+  const base = location.origin;
+  document.getElementById('base').textContent = base;
+  document.getElementById('example').textContent =
+`curl ${base}/api/item/912000001
+curl "${base}/FruxItemid?id=912000001"
+curl "${base}/FruxItemname?name=Animation%20Time%20Travel"
+curl "${base}/api/items?q=dragon&rarity=orange"
+curl -L ${base}/api/item/912000001/icon -o icon.png`;
+</script>
+</body>
+</html>
